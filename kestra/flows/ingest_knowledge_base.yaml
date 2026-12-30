@@ -1,0 +1,24 @@
+id: ingest_knowledge_base
+namespace: zoomcamp
+description: Reload the knowledge base through the app's /ingest endpoint, which runs the dlt pipeline.
+
+tasks:
+  - id: ingest
+    type: io.kestra.plugin.core.http.Request
+    uri: http://api:8000/ingest
+    method: POST
+    headers:
+      X-Ingest-Token: "{{ envs.ingest_token }}"
+    retry:
+      type: constant
+      interval: PT1M
+      maxAttempts: 3
+
+  - id: report
+    type: io.kestra.plugin.core.log.Log
+    message: "{{ outputs.ingest.body }}"
+
+triggers:
+  - id: nightly
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 2 * * *"

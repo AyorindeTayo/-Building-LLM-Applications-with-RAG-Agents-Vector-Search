@@ -1,0 +1,106 @@
+name: llm-zoomcamp-lab
+
+# Ports are published on 127.0.0.1 only, so nothing is reachable from your network.
+x-app: &app
+  image: llm-zoomcamp-lab:latest
+  build: .
+  environment: &app-env
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    LLM_BASE_URL: ${LLM_BASE_URL:-}
+    LLM_MODEL: ${LLM_MODEL:-gpt-5.4-mini}
+    LLM_INPUT_PRICE: ${LLM_INPUT_PRICE:-0}
+    LLM_OUTPUT_PRICE: ${LLM_OUTPUT_PRICE:-0}
+    DATA_SOURCE: ${DATA_SOURCE:-data/sample_docs.json}
+    SEARCH_MODE: ${SEARCH_MODE:-vector}
+    INGEST_TOKEN: ${INGEST_TOKEN:-}
+    LANGSMITH_TRACING: ${LANGSMITH_TRACING:-false}
+    LANGSMITH_API_KEY: ${LANGSMITH_API_KEY:-}
+    LANGSMITH_PROJECT: ${LANGSMITH_PROJECT:-llm-zoomcamp}
+    DATABASE_URL: postgresql://zoomcamp:${POSTGRES_PASSWORD:?set it in .env}@postgres:5432/zoomcamp
+
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg18
+    environment:
+      POSTGRES_USER: zoomcamp
+      POSTGRES_DB: zoomcamp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - postgres:/var/lib/postgresql
+      - ./docker/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U zoomcamp"]
+      interval: 5s
+      retries: 20
+
+  ingest:
+    <<: *app
+    command: ["python", "-m", "ragapp.ingest"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      ingest: { condition: service_completed_successfully }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx; httpx.get('http://localhost:8000/health').raise_for_status()"]
+      interval: 10s
+      start_period: 30s
+      retries: 6
+
+  ui:
+    image: llm-zoomcamp-lab:latest
+    command: ["streamlit", "run", "ui.py", "--server.address=0.0.0.0", "--server.headless=true"]
+    environment:
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      api: { condition: service_healthy }
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?set it in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  # Only starts with: docker compose --profile orchestration up
+  kestra:
+    profiles: [orchestration]
+    image: kestra/kestra:${KESTRA_TAG:-v1.3.54-no-plugins}
+    command: server standalone
+    environment:
+      ENV_INGEST_TOKEN: ${INGEST_TOKEN:-}
+      KESTRA_CONFIGURATION: |
+        datasources:
+          postgres:
+            url: jdbc:postgresql://postgres:5432/kestra
+            driverClassName: org.postgresql.Driver
+            username: zoomcamp
+            password: "${POSTGRES_PASSWORD}"
+        kestra:
+          server:
+            basicAuth:
+              username: "${KESTRA_USER:-admin@example.com}"
+              password: "${KESTRA_PASSWORD:-}"
+          repository: { type: postgres }
+          queue: { type: postgres }
+          storage:
+            type: local
+            local: { basePath: /app/storage }
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["kestra:/app/storage"]
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  postgres:
+  kestra:

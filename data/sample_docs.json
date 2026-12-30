@@ -1,0 +1,86 @@
+[
+  {
+    "id": "rag-1",
+    "section": "RAG",
+    "question": "What is retrieval-augmented generation?",
+    "answer": "RAG finds documents relevant to a question and gives them to a language model as context, so the reply is based on your own data."
+  },
+  {
+    "id": "rag-2",
+    "section": "RAG",
+    "question": "Why does the assistant make things up?",
+    "answer": "A model without the right context fills gaps with plausible text. Retrieve better documents and tell it to say it doesn't know when the context has no answer."
+  },
+  {
+    "id": "rag-3",
+    "section": "RAG",
+    "question": "How should I split long articles before indexing?",
+    "answer": "Break them into chunks of a few hundred words with some overlap, so each piece covers one idea and still fits into the prompt."
+  },
+  {
+    "id": "vec-1",
+    "section": "Vector search",
+    "question": "What is an embedding?",
+    "answer": "An embedding is a list of numbers that represents the meaning of a text. Texts with similar meaning get vectors that are close together."
+  },
+  {
+    "id": "vec-2",
+    "section": "Vector search",
+    "question": "When is keyword search better than vector search?",
+    "answer": "Exact terms such as error codes, product names and identifiers are matched more reliably by keyword search."
+  },
+  {
+    "id": "vec-3",
+    "section": "Vector search",
+    "question": "What does pgvector do?",
+    "answer": "It adds a vector column type and similarity operators to PostgreSQL, so one database can hold both your tables and your embeddings."
+  },
+  {
+    "id": "agent-1",
+    "section": "Agents",
+    "question": "What makes a RAG system agentic?",
+    "answer": "The model chooses its own actions: it decides whether to search, which query to use, and when it has enough information to finish."
+  },
+  {
+    "id": "agent-2",
+    "section": "Agents",
+    "question": "How do I stop an agent from looping forever?",
+    "answer": "Limit the number of steps and remove the tools on the final step so the model must give its best answer."
+  },
+  {
+    "id": "eval-1",
+    "section": "Evaluation",
+    "question": "What does hit rate measure?",
+    "answer": "The share of test questions for which the expected document appears anywhere in the top results."
+  },
+  {
+    "id": "eval-2",
+    "section": "Evaluation",
+    "question": "What is mean reciprocal rank?",
+    "answer": "MRR rewards putting the expected document near the top. First place scores 1, second place one half, third place one third."
+  },
+  {
+    "id": "eval-3",
+    "section": "Evaluation",
+    "question": "Can a language model grade answers?",
+    "answer": "Yes, this is called LLM as a judge. Give it clear labels and check a sample of its verdicts by hand."
+  },
+  {
+    "id": "ops-1",
+    "section": "Operations",
+    "question": "Why run the database in Docker?",
+    "answer": "A container gives everyone the same version and settings, and it can be thrown away and recreated without touching your computer."
+  },
+  {
+    "id": "ops-2",
+    "section": "Operations",
+    "question": "Where should API keys be stored?",
+    "answer": "Keep them in a local .env file that git ignores, and in GitHub Actions secrets for automated workflows. Never commit them."
+  },
+  {
+    "id": "ops-3",
+    "section": "Operations",
+    "question": "What should I monitor in an LLM application?",
+    "answer": "Track response time, token usage, cost, errors and user feedback, and look at the trend over time."
+  }
+]

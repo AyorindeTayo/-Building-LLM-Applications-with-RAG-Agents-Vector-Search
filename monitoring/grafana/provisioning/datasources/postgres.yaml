@@ -1,0 +1,13 @@
+apiVersion: 1
+datasources:
+  - name: PostgreSQL
+    uid: postgres
+    type: grafana-postgresql-datasource
+    url: postgres:5432
+    user: zoomcamp
+    isDefault: true
+    jsonData:
+      database: zoomcamp
+      sslmode: disable
+    secureJsonData:
+      password: $POSTGRES_PASSWORD

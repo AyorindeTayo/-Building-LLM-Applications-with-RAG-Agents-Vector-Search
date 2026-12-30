@@ -14,6 +14,19 @@ flowchart LR
     pg --> grafana[Grafana]
 ```
 
+## Get the code
+
+In an Ubuntu (WSL) terminal, clone the repository into your Linux home folder:
+
+```bash
+mkdir -p ~/projects
+git clone https://github.com/AyorindeTayo/-Building-LLM-Applications-with-RAG-Agents-Vector-Search.git ~/projects/llm-zoomcamp-lab
+cd ~/projects/llm-zoomcamp-lab
+```
+
+To get newer changes later, run `git pull` in that folder. In Windows File Explorer you can find it under
+`\\wsl.localhost\Ubuntu-24.04\home\<your WSL username>\projects\llm-zoomcamp-lab`.
+
 ## Quick start (WSL)
 
 All commands run in an Ubuntu (WSL) terminal. You need [uv](https://docs.astral.sh/uv/), and Docker for

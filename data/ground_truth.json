@@ -1,0 +1,58 @@
+[
+  {
+    "question": "How can my own documents be used by an LLM when it replies?",
+    "document": "rag-1"
+  },
+  {
+    "question": "The chatbot invents facts, what can I do?",
+    "document": "rag-2"
+  },
+  {
+    "question": "What chunk size should I use for big texts?",
+    "document": "rag-3"
+  },
+  {
+    "question": "How is the meaning of a sentence turned into numbers?",
+    "document": "vec-1"
+  },
+  {
+    "question": "I need to look up an exact error code, which search type fits?",
+    "document": "vec-2"
+  },
+  {
+    "question": "Can I store vectors in Postgres?",
+    "document": "vec-3"
+  },
+  {
+    "question": "Who decides what to search for in agentic RAG?",
+    "document": "agent-1"
+  },
+  {
+    "question": "My agent never finishes, how do I limit it?",
+    "document": "agent-2"
+  },
+  {
+    "question": "Which metric tells me whether the right document was found at all?",
+    "document": "eval-1"
+  },
+  {
+    "question": "Which metric cares about the position of the correct result?",
+    "document": "eval-2"
+  },
+  {
+    "question": "Is it possible to score replies automatically with an LLM?",
+    "document": "eval-3"
+  },
+  {
+    "question": "What is the benefit of containers for Postgres?",
+    "document": "ops-1"
+  },
+  {
+    "question": "How do I keep secrets out of the repository?",
+    "document": "ops-2"
+  },
+  {
+    "question": "Which production metrics matter for a chatbot?",
+    "document": "ops-3"
+  }
+]

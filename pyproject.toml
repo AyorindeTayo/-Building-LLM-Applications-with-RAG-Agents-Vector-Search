@@ -1,0 +1,57 @@
+[project]
+name = "llm-zoomcamp-lab"
+version = "0.1.0"
+description = "LLM Zoomcamp workspace: RAG, agents, evaluation, monitoring, Docker and CI/CD"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "dlt[duckdb,postgres]>=1.34",
+    "fastapi>=0.170",
+    "fastembed>=0.7",
+    "httpx>=0.28",
+    "langsmith>=0.4",
+    "minsearch>=0.2",
+    "numpy>=2.0",
+    "openai>=3.0",
+    "psycopg[binary]>=3.3",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "python-dotenv>=1.0",
+    "streamlit>=1.69",
+    "uvicorn>=0.32",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+# MLflow experiment tracking for evals/
+eval = ["mlflow>=3.19"]
+# Extra libraries used only while following the lessons
+learn = [
+    "jupyter>=1.1",
+    "langchain>=1.7",
+    "langchain-openai>=1.8",
+    "pgvector>=0.4",
+    "sentence-transformers>=6.0",
+    "sqlitesearch>=0.3",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ragapp"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: needs a real PostgreSQL (set TEST_DATABASE_URL)"]

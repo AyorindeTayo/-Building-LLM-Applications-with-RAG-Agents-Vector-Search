@@ -1,8 +1,17 @@
-# Evaluation
+# Module 4: Evaluation
 
 [Course page](https://datatalks.club/courses/llm-zoomcamp/04-evaluation)
 
 Ground truth, Hit Rate, MRR and LLM as a judge.
+
+## Lessons
+
+1. [Introduction](01-intro.md): why "it looks good" isn't enough
+2. [Ground truth](02-ground-truth.md): questions with a known right answer
+3. [Search metrics](03-search-metrics.md): hit Rate and MRR
+4. [Comparing search modes](04-compare-search.md): choosing with numbers
+5. [LLM as a judge](05-llm-judge.md): grading answers automatically
+6. [Next steps](06-next-steps.md): what to remember and where to go
 
 ## Code in this repository
 

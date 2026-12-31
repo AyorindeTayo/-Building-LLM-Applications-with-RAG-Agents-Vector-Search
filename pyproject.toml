@@ -52,6 +52,10 @@ src = ["src", "tests"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 
+# Lessons quote short pieces of code, which the formatter would change.
+[tool.ruff.format]
+exclude = ["modules/**/*.md"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["integration: needs a real PostgreSQL (set TEST_DATABASE_URL)"]

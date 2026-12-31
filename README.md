@@ -64,7 +64,7 @@ evals/          retrieval and answer evaluation
 pipelines/      copies conversations to DuckDB for analysis
 kestra/         scheduled ingestion flow
 monitoring/     Grafana data source and dashboard
-modules/        course notes and exercises, one folder per module
+modules/        lessons and exercises, one folder per module
 tests/          unit tests and PostgreSQL tests
 .github/        CI/CD workflows
 ```
@@ -362,7 +362,8 @@ uses your LLM key.
 
 ## 12. Course modules and capstone
 
-Each folder says what to do and which code belongs to it.
+Each folder has short lessons that explain the code in this repository, and exercises to try. Start with the
+[introduction to module 1](modules/01-agentic-rag/01-intro.md) and follow the links at the bottom of each page.
 
 | Folder | Topic |
 |---|---|
@@ -375,6 +376,10 @@ Each folder says what to do and which code belongs to it.
 | [06-best-practices](modules/06-best-practices/README.md) | Hybrid search, reranking, LangChain |
 | [07-end-to-end](modules/07-end-to-end/README.md) | The full stack |
 | [capstone](modules/capstone/README.md) | Your own project, with the scoring criteria |
+
+The lessons are written for this project and follow the module order of the free
+[LLM Zoomcamp course](https://github.com/DataTalksClub/llm-zoomcamp) by DataTalks.Club, which has videos and
+homework too.
 
 Two demos use the extra `learn` packages:
 

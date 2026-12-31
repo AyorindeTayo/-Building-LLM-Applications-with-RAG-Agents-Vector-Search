@@ -5,6 +5,11 @@
 **The course FAQ can't be used as the capstone knowledge base.** Pick your own dataset, and start a
 separate GitHub repository from this one.
 
+## Lessons
+
+1. [Introduction](01-intro.md): planning your own project
+2. [Writing your README](02-readme-guide.md): showing what you did
+
 ## Steps
 
 1. Choose a dataset and describe the problem it solves.

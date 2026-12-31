@@ -1,8 +1,15 @@
-# Orchestration with Kestra
+# Module 3: Orchestration with Kestra
 
 [Course page](https://datatalks.club/courses/llm-zoomcamp/03-orchestration)
 
 Scheduled ingestion, plus the RAG and agent flows from the lessons.
+
+## Lessons
+
+1. [Introduction](01-intro.md): why jobs need an orchestrator
+2. [The ingestion flow](02-first-flow.md): reading and running our flow
+3. [AI in Kestra](03-ai-flows.md): RAG and agents as workflows
+4. [Next steps](04-next-steps.md): what to remember and where to go
 
 ## Code in this repository
 

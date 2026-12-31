@@ -64,7 +64,9 @@ evals/          retrieval and answer evaluation
 pipelines/      copies conversations to DuckDB for analysis
 kestra/         scheduled ingestion flow
 monitoring/     Grafana data source and dashboard
-modules/        lessons and exercises, one folder per module
+01-… to 07-…    course modules: lessons and exercises, one folder per module
+workshop-dlt/   dlt workshop lessons
+capstone/       guide for your own project
 tests/          unit tests and PostgreSQL tests
 .github/        CI/CD workflows
 ```
@@ -363,19 +365,19 @@ uses your LLM key.
 ## 12. Course modules and capstone
 
 Each folder has short lessons that explain the code in this repository, and exercises to try. Start with the
-[introduction to module 1](modules/01-agentic-rag/01-intro.md) and follow the links at the bottom of each page.
+[introduction to module 1](01-agentic-rag/01-intro.md) and follow the links at the bottom of each page.
 
 | Folder | Topic |
 |---|---|
-| [01-agentic-rag](modules/01-agentic-rag/README.md) | Search, prompting, function calling |
-| [02-vector-search](modules/02-vector-search/README.md) | Embeddings, pgvector |
-| [03-orchestration](modules/03-orchestration/README.md) | Kestra |
-| [workshop-dlt](modules/workshop-dlt/README.md) | dlt pipelines and LLM traces |
-| [04-evaluation](modules/04-evaluation/README.md) | Hit Rate, MRR, LLM judge, MLflow |
-| [05-monitoring](modules/05-monitoring/README.md) | PostgreSQL, feedback, Grafana |
-| [06-best-practices](modules/06-best-practices/README.md) | Hybrid search, reranking, LangChain |
-| [07-end-to-end](modules/07-end-to-end/README.md) | The full stack |
-| [capstone](modules/capstone/README.md) | Your own project, with the scoring criteria |
+| [01-agentic-rag](01-agentic-rag/README.md) | Search, prompting, function calling |
+| [02-vector-search](02-vector-search/README.md) | Embeddings, pgvector |
+| [03-orchestration](03-orchestration/README.md) | Kestra |
+| [workshop-dlt](workshop-dlt/README.md) | dlt pipelines and LLM traces |
+| [04-evaluation](04-evaluation/README.md) | Hit Rate, MRR, LLM judge, MLflow |
+| [05-monitoring](05-monitoring/README.md) | PostgreSQL, feedback, Grafana |
+| [06-best-practices](06-best-practices/README.md) | Hybrid search, reranking, LangChain |
+| [07-end-to-end](07-end-to-end/README.md) | The full stack |
+| [capstone](capstone/README.md) | Your own project, with the scoring criteria |
 
 The lessons are written for this project and follow the module order of the free
 [LLM Zoomcamp course](https://github.com/DataTalksClub/llm-zoomcamp) by DataTalks.Club, which has videos and
@@ -385,9 +387,9 @@ Two demos use the extra `learn` packages:
 
 ```bash
 # search inside PostgreSQL; needs DATABASE_URL
-uv run --group learn python modules/02-vector-search/pgvector_demo.py "store vectors in postgres"
+uv run --group learn python 02-vector-search/pgvector_demo.py "store vectors in postgres"
 # the same RAG flow in LangChain; paid
-uv run --group learn python modules/06-best-practices/langchain_rag.py "What is MRR?"
+uv run --group learn python 06-best-practices/langchain_rag.py "What is MRR?"
 ```
 
 For the capstone, use your own dataset in a separate repository. The course FAQ isn't allowed. Describe your
